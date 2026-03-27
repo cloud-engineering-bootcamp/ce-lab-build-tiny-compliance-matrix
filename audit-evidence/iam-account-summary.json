@@ -1,0 +1,36 @@
+{
+  "SummaryMap": {
+    "Users": 2,
+    "UsersQuota": 5000,
+    "Groups": 1,
+    "GroupsQuota": 300,
+    "Roles": 4,
+    "RolesQuota": 1000,
+    "AccountMFAEnabled": 1,
+    "AccountAccessKeysPresent": 0,
+    "AccountSigningCertificatesPresent": 0,
+    "MFADevices": 3,
+    "MFADevicesInUse": 3,
+    "Policies": 6,
+    "PoliciesQuota": 1500,
+    "PolicySizeQuota": 6144,
+    "PolicyVersionsInUse": 6,
+    "PolicyVersionsInUseQuota": 10000,
+    "VersionsPerPolicyQuota": 5,
+    "GroupPolicySizeQuota": 5120,
+    "UserPolicySizeQuota": 2048,
+    "GroupsPerUserQuota": 10,
+    "SigningCertificatesPerUserQuota": 2,
+    "AccessKeysPerUserQuota": 2,
+    "AttachedPoliciesPerGroupQuota": 10,
+    "AttachedPoliciesPerRoleQuota": 10,
+    "AttachedPoliciesPerUserQuota": 10,
+    "ServerCertificates": 0,
+    "ServerCertificatesQuota": 20
+  },
+  "_metadata": {
+    "collected_at": "2026-03-27T10:00:00Z",
+    "region": "us-east-1",
+    "account_id": "123456789012"
+  }
+}

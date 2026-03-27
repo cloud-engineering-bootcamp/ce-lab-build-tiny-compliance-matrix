@@ -1,0 +1,94 @@
+{
+  "Findings": [
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:123456789012:subscription/cis-aws-foundations-benchmark/v/1.2.0/1.22/finding/a1b2c3d4",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0/rule/1.22",
+      "Title": "1.22 Ensure IAM Access analyzer is enabled",
+      "Description": "Enable IAM Access analyzer for all regions. IAM Access Analyzer helps identify unintended access to your resources and data.",
+      "Severity": { "Label": "HIGH" },
+      "Compliance": { "Status": "FAILED" },
+      "Workflow": { "Status": "NEW" },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "CreatedAt": "2026-03-20T00:00:00Z",
+      "UpdatedAt": "2026-03-27T00:00:00Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:123456789012:subscription/cis-aws-foundations-benchmark/v/1.2.0/4.1/finding/e5f6g7h8",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0/rule/4.1",
+      "Title": "4.1 Ensure a log metric filter and alarm exist for unauthorized API calls",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms.",
+      "Severity": { "Label": "HIGH" },
+      "Compliance": { "Status": "FAILED" },
+      "Workflow": { "Status": "NEW" },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "CreatedAt": "2026-03-20T00:00:00Z",
+      "UpdatedAt": "2026-03-27T00:00:00Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:123456789012:subscription/cis-aws-foundations-benchmark/v/1.2.0/4.3/finding/i9j0k1l2",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0/rule/4.3",
+      "Title": "4.3 Ensure a log metric filter and alarm exist for usage of root account",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms for root account login.",
+      "Severity": { "Label": "HIGH" },
+      "Compliance": { "Status": "FAILED" },
+      "Workflow": { "Status": "NEW" },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "CreatedAt": "2026-03-20T00:00:00Z",
+      "UpdatedAt": "2026-03-27T00:00:00Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:123456789012:subscription/cis-aws-foundations-benchmark/v/1.2.0/3.7/finding/m3n4o5p6",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0/rule/3.7",
+      "Title": "3.7 Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+      "Description": "AWS CloudTrail is a web service that records AWS API calls for an account and makes those logs available to users and resources in accordance with IAM policies.",
+      "Severity": { "Label": "MEDIUM" },
+      "Compliance": { "Status": "FAILED" },
+      "Workflow": { "Status": "NEW" },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/capstone-prod-trail",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "CreatedAt": "2026-03-20T00:00:00Z",
+      "UpdatedAt": "2026-03-27T00:00:00Z"
+    }
+  ],
+  "_metadata": {
+    "collected_at": "2026-03-27T10:03:00Z",
+    "total_failed": 4,
+    "high_severity": 3,
+    "medium_severity": 1
+  }
+}
