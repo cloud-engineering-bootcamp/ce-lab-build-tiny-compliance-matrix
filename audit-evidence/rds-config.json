@@ -1,0 +1,39 @@
+{
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "capstone-prod-postgres",
+      "DBInstanceClass": "db.t3.micro",
+      "Engine": "postgres",
+      "EngineVersion": "15.4",
+      "DBInstanceStatus": "available",
+      "MasterUsername": "dbadmin",
+      "Endpoint": {
+        "Address": "capstone-prod-postgres.abcdefghij.us-east-1.rds.amazonaws.com",
+        "Port": 5432
+      },
+      "PubliclyAccessible": false,
+      "StorageEncrypted": true,
+      "KmsKeyId": "arn:aws:kms:us-east-1:123456789012:key/mrk-abc123",
+      "MultiAZ": false,
+      "DBSubnetGroup": {
+        "DBSubnetGroupName": "capstone-prod-db-subnet-group",
+        "VpcId": "vpc-0abc123def456789",
+        "Subnets": [
+          { "SubnetIdentifier": "subnet-0111", "SubnetAvailabilityZone": { "Name": "us-east-1a" } },
+          { "SubnetIdentifier": "subnet-0222", "SubnetAvailabilityZone": { "Name": "us-east-1b" } }
+        ]
+      },
+      "VpcSecurityGroups": [
+        { "VpcSecurityGroupId": "sg-rds-001", "Status": "active" }
+      ],
+      "AutoMinorVersionUpgrade": true,
+      "DeletionProtection": true,
+      "BackupRetentionPeriod": 7
+    }
+  ],
+  "_metadata": {
+    "collected_at": "2026-03-27T10:06:00Z",
+    "cis_2_3_1_status": "COMPLIANT — PubliclyAccessible: false",
+    "cis_2_2_1_status": "COMPLIANT — StorageEncrypted: true, KmsKeyId present"
+  }
+}

@@ -1,0 +1,18 @@
+Control ID,Title,Severity,Status,Resource,Owner,Priority,Evidence File
+CIS 1.4,No root user access key exists,HIGH,PASSED,AWS::::Account:123456789012,Security,—,audit-evidence/iam-credential-report.csv
+CIS 1.5,MFA enabled for root user,HIGH,PASSED,AWS::::Account:123456789012,Security,—,audit-evidence/iam-account-summary.json
+CIS 1.10,MFA enabled for all IAM users with console access,MEDIUM,PASSED,AWS::::Account:123456789012,Security,—,audit-evidence/iam-credential-report.csv
+CIS 1.16,IAM policies attached only to groups or roles,LOW,PASSED,AWS::::Account:123456789012,Platform,—,audit-evidence/iam-account-summary.json
+CIS 1.22,Ensure IAM Access Analyzer is enabled,HIGH,FAILED,AWS::::Account:123456789012,Security,High,audit-evidence/securityhub-findings.json
+CIS 2.1.1,S3 buckets have server-side encryption enabled,HIGH,PASSED,arn:aws:s3:::capstone-terraform-state-123456789012,Platform,—,audit-evidence/s3-public-access.json
+CIS 2.1.2,S3 buckets have public access blocked,HIGH,PASSED,arn:aws:s3:::capstone-terraform-state-123456789012,Platform,—,audit-evidence/s3-public-access.json
+CIS 2.2.1,EBS volumes are encrypted at rest,MEDIUM,PASSED,arn:aws:rds:us-east-1:123456789012:db:capstone-prod-postgres,Platform,—,audit-evidence/rds-config.json
+CIS 2.3.1,RDS instances are not publicly accessible,HIGH,PASSED,arn:aws:rds:us-east-1:123456789012:db:capstone-prod-postgres,Platform,—,audit-evidence/rds-config.json
+CIS 3.1,CloudTrail enabled in all regions,HIGH,PASSED,arn:aws:cloudtrail:us-east-1:123456789012:trail/capstone-prod-trail,Platform,—,audit-evidence/cloudtrail-config.json
+CIS 3.2,CloudTrail log file validation enabled,LOW,PASSED,arn:aws:cloudtrail:us-east-1:123456789012:trail/capstone-prod-trail,Platform,—,audit-evidence/cloudtrail-config.json
+CIS 3.7,CloudTrail logs encrypted at rest using KMS CMK,MEDIUM,FAILED,arn:aws:cloudtrail:us-east-1:123456789012:trail/capstone-prod-trail,Platform,Medium,audit-evidence/cloudtrail-config.json
+CIS 4.1,Log metric filter and alarm for unauthorized API calls,HIGH,FAILED,AWS::::Account:123456789012,Platform,High,audit-evidence/cloudwatch-alarms.json
+CIS 4.3,Log metric filter and alarm for root account usage,HIGH,FAILED,AWS::::Account:123456789012,Security,High,audit-evidence/cloudwatch-alarms.json
+CIS 5.1,No security groups allow SSH from 0.0.0.0/0,HIGH,PASSED,arn:aws:ec2:us-east-1:123456789012:security-group/sg-app-001,DevOps,—,audit-evidence/config-compliance.json
+CIS 5.2,No security groups allow RDP from 0.0.0.0/0,HIGH,PASSED,arn:aws:ec2:us-east-1:123456789012:security-group/sg-app-001,DevOps,—,audit-evidence/config-compliance.json
+CIS 5.4,Default VPC security group restricts all traffic,MEDIUM,PASSED,arn:aws:ec2:us-east-1:123456789012:security-group/sg-default,Platform,—,audit-evidence/config-compliance.json

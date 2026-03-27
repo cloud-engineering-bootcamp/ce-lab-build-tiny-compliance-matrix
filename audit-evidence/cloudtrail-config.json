@@ -1,0 +1,25 @@
+{
+  "trailList": [
+    {
+      "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/capstone-prod-trail",
+      "Name": "capstone-prod-trail",
+      "S3BucketName": "capstone-cloudtrail-logs-123456789012",
+      "IncludeGlobalServiceEvents": true,
+      "IsMultiRegionTrail": true,
+      "HomeRegion": "us-east-1",
+      "LogFileValidationEnabled": true,
+      "HasCustomEventSelectors": true,
+      "HasInsightSelectors": false,
+      "IsOrganizationTrail": false,
+      "KMSKeyId": null,
+      "CloudWatchLogsLogGroupArn": "arn:aws:logs:us-east-1:123456789012:log-group:CloudTrail/capstone-prod",
+      "CloudWatchLogsRoleArn": "arn:aws:iam::123456789012:role/CloudTrail_CloudWatchLogs_Role"
+    }
+  ],
+  "_metadata": {
+    "collected_at": "2026-03-27T10:01:00Z",
+    "cis_3_1_status": "COMPLIANT — IsMultiRegionTrail: true",
+    "cis_3_2_status": "COMPLIANT — LogFileValidationEnabled: true",
+    "cis_3_7_status": "NON-COMPLIANT — KMSKeyId is null (uses SSE-S3, not CMK)"
+  }
+}

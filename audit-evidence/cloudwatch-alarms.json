@@ -1,0 +1,41 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "capstone-prod-cpu-high",
+      "AlarmDescription": "EC2 CPU utilization above 80%",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/EC2",
+      "Statistic": "Average",
+      "Period": 300,
+      "Threshold": 80.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "ActionsEnabled": true,
+      "AlarmActions": ["arn:aws:sns:us-east-1:123456789012:capstone-prod-alerts"],
+      "StateValue": "OK"
+    },
+    {
+      "AlarmName": "capstone-prod-rds-connections",
+      "AlarmDescription": "RDS connection count above threshold",
+      "MetricName": "DatabaseConnections",
+      "Namespace": "AWS/RDS",
+      "Statistic": "Average",
+      "Period": 300,
+      "Threshold": 100.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "ActionsEnabled": true,
+      "AlarmActions": ["arn:aws:sns:us-east-1:123456789012:capstone-prod-alerts"],
+      "StateValue": "OK"
+    }
+  ],
+  "_cis_gap_analysis": {
+    "cis_4_1_UnauthorizedAPICalls": "MISSING — no metric filter or alarm found for unauthorized API calls pattern",
+    "cis_4_3_RootAccountUsage": "MISSING — no metric filter or alarm found for root account usage pattern",
+    "recommendation": "Add CloudWatch metric filters and alarms per gap-analysis.md remediation steps"
+  },
+  "_metadata": {
+    "collected_at": "2026-03-27T10:04:00Z",
+    "region": "us-east-1",
+    "total_alarms": 2,
+    "cis_security_alarms": 0
+  }
+}

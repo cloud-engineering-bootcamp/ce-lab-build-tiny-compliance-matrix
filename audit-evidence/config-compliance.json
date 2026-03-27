@@ -1,0 +1,88 @@
+{
+  "ComplianceByConfigRules": [
+    {
+      "ConfigRuleName": "INCOMING_SSH_DISABLED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "RESTRICTED_INCOMING_TRAFFIC",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "S3_BUCKET_PUBLIC_READ_PROHIBITED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "S3_BUCKET_PUBLIC_WRITE_PROHIBITED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "S3_BUCKET_SERVER_SIDE_ENCRYPTION_ENABLED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "RDS_INSTANCE_PUBLIC_ACCESS_CHECK",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "RDS_STORAGE_ENCRYPTED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "ROOT_ACCOUNT_MFA_ENABLED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "EC2_IMDSv2_REQUIRED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "CLOUD_TRAIL_ENABLED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    },
+    {
+      "ConfigRuleName": "CLOUD_TRAIL_LOG_FILE_VALIDATION_ENABLED",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT",
+        "ComplianceContributorCount": null
+      }
+    }
+  ],
+  "_metadata": {
+    "collected_at": "2026-03-27T10:02:00Z",
+    "region": "us-east-1",
+    "total_rules": 11,
+    "compliant": 11,
+    "non_compliant": 0
+  }
+}

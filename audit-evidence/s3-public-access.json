@@ -1,0 +1,49 @@
+{
+  "buckets": [
+    {
+      "Name": "capstone-terraform-state-123456789012",
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [{ "ApplyServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }]
+      },
+      "cis_2_1_2_status": "COMPLIANT"
+    },
+    {
+      "Name": "capstone-cloudtrail-logs-123456789012",
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [{ "ApplyServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }]
+      },
+      "cis_2_1_2_status": "COMPLIANT"
+    },
+    {
+      "Name": "capstone-config-logs-123456789012",
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [{ "ApplyServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }]
+      },
+      "cis_2_1_2_status": "COMPLIANT"
+    }
+  ],
+  "_metadata": {
+    "collected_at": "2026-03-27T10:05:00Z",
+    "total_buckets": 3,
+    "all_public_access_blocked": true,
+    "all_encrypted": true
+  }
+}
