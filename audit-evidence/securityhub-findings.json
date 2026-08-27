@@ -1,0 +1,356 @@
+{
+  "Simulation": true,
+  "SimulationReason": "AWS Security Hub is unavailable because the lab AWS account uses the FREE account plan.",
+  "Benchmark": "CIS AWS Foundations Benchmark v1.4.0",
+  "Region": "us-east-1",
+  "Findings": [
+    {
+      "Id": "simulated/IAM.4",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "IAM root user access key should not exist",
+      "Severity": {
+        "Label": "CRITICAL"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "IAM.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "1.4",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/IAM.9",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "MFA should be enabled for the root user",
+      "Severity": {
+        "Label": "CRITICAL"
+      },
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "IAM.9",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "1.5",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/IAM.5",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "MFA should be enabled for all IAM users that have a console password",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "IAM.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::123456789012:user/lab-admin"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "1.10",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/IAM.3",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "IAM users access keys should be rotated every 90 days or less",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "IAM.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::123456789012:user/lab-admin"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "1.14",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/IAM.1",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "IAM policies should not allow full administrative privileges",
+      "Severity": {
+        "Label": "HIGH"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "IAM.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamPolicy",
+          "Id": "arn:aws:iam::123456789012:policy/ApplicationPolicy"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "1.16",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/CloudTrail.1",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "CloudTrail should be enabled with at least one multi-Region trail",
+      "Severity": {
+        "Label": "HIGH"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "CloudTrail.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/security-audit-trail"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "3.1",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/CloudTrail.4",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "CloudTrail log file validation should be enabled",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "CloudTrail.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/security-audit-trail"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "3.2",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/CloudWatch.1",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "A log metric filter and alarm should exist for usage of the root user",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "CloudWatch.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "4.3",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/EC2.2",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "VPC default security groups should not allow inbound or outbound traffic",
+      "Severity": {
+        "Label": "HIGH"
+      },
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "EC2.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-0123456789abcdef0"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "5.3",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/EC2.21",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "Network ACLs should not allow ingress from 0.0.0.0/0 to port 22 or port 3389",
+      "Severity": {
+        "Label": "HIGH"
+      },
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "EC2.21",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2NetworkAcl",
+          "Id": "arn:aws:ec2:us-east-1:123456789012:network-acl/acl-0123456789abcdef0"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "5.1",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/EC2.7",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "EBS default encryption should be enabled",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "EC2.7",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2Volume",
+          "Id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-0123456789abcdef0"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "2.2.1",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "Id": "simulated/S3.5",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "AwsAccountId": "123456789012",
+      "Title": "S3 general purpose buckets should require requests to use SSL",
+      "Severity": {
+        "Label": "MEDIUM"
+      },
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "S3.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/cis-aws-foundations-benchmark/v/1.4.0"
+          }
+        ]
+      },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::compliance-lab-logs"
+        }
+      ],
+      "ProductFields": {
+        "CISRequirement": "2.1.2",
+        "Simulation": "true"
+      },
+      "RecordState": "ACTIVE"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "Simulation": true,
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-0123456789abcdef0",
+      "GroupName": "default",
+      "Description": "default VPC security group",
+      "VpcId": "vpc-0123456789abcdef0",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-0123456789abcdef0"
+            }
+          ]
+        }
+      ],
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

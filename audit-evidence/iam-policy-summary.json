@@ -1,0 +1,19 @@
+{
+  "Simulation": true,
+  "Policies": [
+    {
+      "PolicyName": "ApplicationPolicy",
+      "Effect": "Allow",
+      "Actions": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:s3:::compliance-lab-logs/*"
+      ],
+      "FullAdministrativePrivileges": false
+    }
+  ]
+}

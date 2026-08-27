@@ -1,0 +1,29 @@
+{
+  "Simulation": true,
+  "ComplianceByConfigRules": [
+    {
+      "ConfigRuleName": "cloudtrail-enabled",
+      "Compliance": {
+        "ComplianceType": "COMPLIANT"
+      }
+    },
+    {
+      "ConfigRuleName": "cloud-trail-log-file-validation-enabled",
+      "Compliance": {
+        "ComplianceType": "NON_COMPLIANT"
+      }
+    },
+    {
+      "ConfigRuleName": "vpc-default-security-group-closed",
+      "Compliance": {
+        "ComplianceType": "NON_COMPLIANT"
+      }
+    },
+    {
+      "ConfigRuleName": "restricted-ssh",
+      "Compliance": {
+        "ComplianceType": "NON_COMPLIANT"
+      }
+    }
+  ]
+}
