@@ -1,0 +1,5 @@
+{
+  "Simulation": true,
+  "MetricAlarms": [],
+  "Note": "No CloudWatch alarm exists for root user activity."
+}

@@ -1,0 +1,13 @@
+CIS Control,AWS Security Hub Control,Control,Status,Resource,Severity,Owner,Priority,Evidence,Simulation
+1.4,IAM.4,IAM root user access key should not exist,PASSED,AWS::::Account:123456789012,CRITICAL,Security,-,audit-evidence/iam-credential-report.csv,YES
+1.5,IAM.9,MFA should be enabled for the root user,FAILED,AWS::::Account:123456789012,CRITICAL,Security,Critical,audit-evidence/iam-account-summary.json,YES
+1.10,IAM.5,MFA should be enabled for all IAM users that have a console password,PASSED,arn:aws:iam::123456789012:user/lab-admin,MEDIUM,Security,-,audit-evidence/iam-credential-report.csv,YES
+1.14,IAM.3,IAM users access keys should be rotated every 90 days or less,PASSED,arn:aws:iam::123456789012:user/lab-admin,MEDIUM,Security,-,audit-evidence/iam-credential-report.csv,YES
+1.16,IAM.1,IAM policies should not allow full administrative privileges,PASSED,arn:aws:iam::123456789012:policy/ApplicationPolicy,HIGH,Security,-,audit-evidence/iam-policy-summary.json,YES
+3.1,CloudTrail.1,CloudTrail should be enabled with at least one multi-Region trail,PASSED,arn:aws:cloudtrail:us-east-1:123456789012:trail/security-audit-trail,HIGH,Platform,-,audit-evidence/cloudtrail-config.json,YES
+3.2,CloudTrail.4,CloudTrail log file validation should be enabled,FAILED,arn:aws:cloudtrail:us-east-1:123456789012:trail/security-audit-trail,MEDIUM,Platform,High,audit-evidence/cloudtrail-config.json,YES
+4.3,CloudWatch.1,A log metric filter and alarm should exist for usage of the root user,FAILED,AWS::::Account:123456789012,MEDIUM,Platform,High,audit-evidence/cloudwatch-alarms.json,YES
+5.3,EC2.2,VPC default security groups should not allow inbound or outbound traffic,FAILED,arn:aws:ec2:us-east-1:123456789012:security-group/sg-0123456789abcdef0,HIGH,DevOps,High,audit-evidence/security-groups.json,YES
+5.1,EC2.21,Network ACLs should not allow ingress from 0.0.0.0/0 to port 22 or port 3389,FAILED,arn:aws:ec2:us-east-1:123456789012:network-acl/acl-0123456789abcdef0,HIGH,DevOps,Critical,audit-evidence/network-acls.json,YES
+2.2.1,EC2.7,EBS default encryption should be enabled,PASSED,arn:aws:ec2:us-east-1:123456789012:volume/vol-0123456789abcdef0,MEDIUM,Platform,-,audit-evidence/ebs-encryption.json,YES
+2.1.2,S3.5,S3 general purpose buckets should require requests to use SSL,PASSED,arn:aws:s3:::compliance-lab-logs,MEDIUM,Platform,-,audit-evidence/s3-bucket-policy.json,YES

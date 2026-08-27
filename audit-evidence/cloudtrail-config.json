@@ -1,0 +1,14 @@
+{
+  "Simulation": true,
+  "trailList": [
+    {
+      "Name": "security-audit-trail",
+      "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/security-audit-trail",
+      "S3BucketName": "compliance-lab-logs",
+      "IncludeGlobalServiceEvents": true,
+      "IsMultiRegionTrail": true,
+      "HomeRegion": "us-east-1",
+      "LogFileValidationEnabled": false
+    }
+  ]
+}

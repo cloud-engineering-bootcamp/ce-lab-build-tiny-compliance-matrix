@@ -1,0 +1,13 @@
+{
+  "Simulation": true,
+  "SummaryMap": {
+    "Users": 1,
+    "Groups": 1,
+    "Roles": 4,
+    "Policies": 5,
+    "MFADevices": 1,
+    "AccountMFAEnabled": 0,
+    "AccessKeysPerUserQuota": 2,
+    "AccountAccessKeysPresent": 0
+  }
+}

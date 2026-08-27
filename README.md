@@ -1,166 +1,336 @@
 # Lab M8.09 - Build Tiny Compliance Matrix
 
-**Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-build-tiny-compliance-matrix](https://github.com/cloud-engineering-bootcamp/ce-lab-build-tiny-compliance-matrix)
+A small CIS AWS Foundations Benchmark compliance assessment that maps controls to AWS implementations, associates controls with audit evidence, identifies security gaps, prioritizes remediation, and generates an automated compliance report.
 
-**Activity Type:** Individual  
-**Estimated Time:** 60 minutes
+## Lab Summary
 
-## Learning Objectives
+**Benchmark:** CIS AWS Foundations Benchmark v1.4.0
+**Region:** `us-east-1`
+**Controls Assessed:** 12
+**Passed:** 7
+**Failed:** 5
+**Compliance Score:** 58.3%
 
-- [ ] Map CIS Benchmark controls to AWS resources
-- [ ] Build a compliance matrix
-- [ ] Collect evidence for audit preparation
-- [ ] Prioritize remediation based on risk
+---
 
-## Prerequisites
+## Environment Note
 
-- [ ] AWS account with Security Hub enabled
-- [ ] Completed Module 8 Lesson 9
+AWS Security Hub could not be enabled in the lab account because the account uses the AWS **Free account plan**.
 
-## Task
+The Security Hub API returned:
 
-Create a compliance matrix mapping CIS Benchmark controls to your AWS implementation, collect evidence, and identify gaps.
+```text
+SubscriptionRequiredException: The AWS Access Key Id needs a subscription for the service
+```
 
-## Step-by-Step Instructions
+For that reason, the Security Hub findings and related configuration artifacts in this repository are **simulated for educational purposes**.
 
-### Step 1: Extract CIS Requirements from Security Hub
+The simulation is explicitly labelled and follows the intended Security Hub workflow for:
+
+- CIS control mapping
+- Evidence collection
+- Compliance assessment
+- Gap analysis
+- Remediation prioritization
+- Automated reporting
+
+The simulated results must not be interpreted as findings from a production AWS account.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── SOLUTION.md
+├── collect-evidence.sh
+├── compliance-matrix.md
+├── gap-analysis.md
+├── generate-compliance-report.py
+├── compliance-report.csv
+└── audit-evidence/
+    ├── README.md
+    ├── cloudtrail-config.json
+    ├── cloudwatch-alarms.json
+    ├── config-compliance.json
+    ├── ebs-encryption.json
+    ├── iam-account-summary.json
+    ├── iam-credential-report.csv
+    ├── iam-policy-summary.json
+    ├── network-acls.json
+    ├── s3-bucket-policy.json
+    ├── security-groups.json
+    └── securityhub-findings.json
+```
+
+---
+
+# Compliance Results
+
+| Status           | Count |
+| ---------------- | ----: |
+| Compliant        |     7 |
+| Non-Compliant    |     5 |
+| Total            |    12 |
+| Compliance Score | 58.3% |
+
+## Failed Controls
+
+| CIS ID | AWS Control  | Severity | Priority | Finding                                               |
+| ------ | ------------ | -------- | -------- | ----------------------------------------------------- |
+| 1.5    | IAM.9        | Critical | Critical | Root account MFA is not enabled                       |
+| 5.1    | EC2.21       | High     | Critical | SSH/RDP exposed to the internet through a Network ACL |
+| 3.2    | CloudTrail.4 | Medium   | High     | CloudTrail log file validation is disabled            |
+| 4.3    | CloudWatch.1 | Medium   | High     | Root-user activity alarm is missing                   |
+| 5.3    | EC2.2        | High     | High     | Default security group allows traffic                 |
+
+See [`gap-analysis.md`](./gap-analysis.md) for the detailed security risks and remediation plan.
+
+---
+
+# Usage
+
+## 1. Generate and Validate Evidence
+
+Make the evidence collection script executable:
 
 ```bash
-# Get CIS findings
-aws securityhub get-findings \
-  --filters '{"ProductName": [{"Value": "Security Hub", "Comparison": "EQUALS"}], "ComplianceStatus": [{"Value": "FAILED", "Comparison": "EQUALS"}]}' \
-  --query 'Findings[*].[Title,Severity.Label,Resources[0].Id]' \
-  --output table
+chmod +x collect-evidence.sh
 ```
 
-### Step 2: Create Compliance Matrix Template
-
-Create `compliance-matrix.md`:
-
-```markdown
-# CIS AWS Foundations Benchmark Compliance Matrix
-
-| ID | Control | Implementation | Evidence | Status | Owner | Priority |
-|----|---------|----------------|----------|--------|-------|----------|
-| 1.4 | No root user access key | Root account has no access keys | IAM Credential Report | ✅ Compliant | Security | - |
-| 1.5 | MFA enabled for root user | Hardware MFA configured | IAM Account Summary | ✅ Compliant | Security | - |
-| 3.1 | CloudTrail enabled in all regions | Multi-region trail active | CloudTrail config export | ✅ Compliant | Platform | - |
-| 3.2 | CloudTrail log file validation enabled | Log validation active | CloudTrail config | ✅ Compliant | Platform | - |
-| 4.1 | CloudWatch alarm for unauthorized API calls | Metric filter + SNS alarm | CloudWatch config | ⚠️ TODO | Platform | High |
-| 5.1 | No security groups allow SSH from 0.0.0.0/0 | Config rule active | Config compliance report | ❌ 3 violations | DevOps | Critical |
-| 5.2 | No security groups allow RDP from 0.0.0.0/0 | Config rule active | Config compliance report | ✅ Compliant | DevOps | - |
-```
-
-### Step 3: Collect Evidence
-
-**Automate evidence collection:**
+Run:
 
 ```bash
-#!/bin/bash
-# collect-evidence.sh
-
-EVIDENCE_DIR="audit-evidence-$(date +%Y-%m-%d)"
-mkdir -p "$EVIDENCE_DIR"
-
-# IAM Credential Report
-aws iam generate-credential-report
-sleep 3
-aws iam get-credential-report --query 'Content' --output text | base64 --decode > "$EVIDENCE_DIR/iam-credential-report.csv"
-
-# CloudTrail Configuration
-aws cloudtrail describe-trails > "$EVIDENCE_DIR/cloudtrail-config.json"
-
-# Security Hub Findings
-aws securityhub get-findings --max-results 100 > "$EVIDENCE_DIR/securityhub-findings.json"
-
-# Config Compliance
-aws configservice describe-compliance-by-config-rule > "$EVIDENCE_DIR/config-compliance.json"
-
-echo "Evidence collected in $EVIDENCE_DIR"
+./collect-evidence.sh
 ```
 
-### Step 4: Identify Gaps and Prioritize
+The evidence artifacts are written to:
 
-Create `gap-analysis.md`:
-
-```markdown
-# Compliance Gap Analysis
-
-## Critical Gaps (Immediate Action)
-1. **[CIS 5.1] Security groups allow SSH from 0.0.0.0/0**
-   - Resources: sg-abc123, sg-def456, sg-ghi789
-   - Risk: Brute force attacks, unauthorized access
-   - Remediation: Restrict to corporate VPN (203.0.113.0/24)
-   - Timeline: 1 day
-
-## High Priority Gaps
-2. **[CIS 4.1] No CloudWatch alarm for unauthorized API calls**
-   - Risk: Delayed detection of security incidents
-   - Remediation: Create metric filter + SNS alarm
-   - Timeline: 2 days
-
-## Medium Priority Gaps
-3. **[CIS 2.1.1] Some S3 buckets not encrypted**
-   - Resources: my-logs-bucket, test-bucket
-   - Risk: Data exposure if misconfigured
-   - Remediation: Enable default encryption
-   - Timeline: 1 week
-
-## Remediation Plan
-- Week 1: Address critical gaps (CIS 5.1)
-- Week 2: Address high priority gaps (CIS 4.1)
-- Week 3-4: Address medium priority gaps
-
-## Resources Required
-- Platform team: 2 days (CloudWatch alarms)
-- DevOps team: 1 day (security group review)
-- Security team: 1 day (validation)
+```text
+audit-evidence/
 ```
 
-### Step 5: Automate Compliance Reporting
+The script also validates the generated JSON files.
 
-```python
-# generate-compliance-report.py
-import boto3
-import csv
-from datetime import datetime
+![Evidence collection](screenshots/evidence-collection.png)
 
-securityhub = boto3.client('securityhub')
-config = boto3.client('config')
+---
 
-# Get Security Hub compliance score
-findings = securityhub.get_findings(
-    Filters={'ComplianceStatus': [{'Value': 'FAILED', 'Comparison': 'EQUALS'}]}
-)
+## 2. Review the Compliance Matrix
 
-# Generate CSV report
-with open(f'compliance-report-{datetime.now().strftime("%Y-%m-%d")}.csv', 'w') as f:
-    writer = csv.writer(f)
-    writer.writerow(['Control', 'Status', 'Resource', 'Severity'])
-    
-    for finding in findings['Findings']:
-        writer.writerow([
-            finding['Title'],
-            finding['Compliance']['Status'],
-            finding['Resources'][0]['Id'],
-            finding['Severity']['Label']
-        ])
+The compliance matrix is stored in:
 
-print("Compliance report generated")
+```text
+compliance-matrix.md
 ```
 
-## Submission
+Review it with:
 
-- `compliance-matrix.md` with at least 10 controls
-- `gap-analysis.md` with priorities
-- Evidence folder with collected artifacts
-- `compliance-report.csv`
+```bash
+cat compliance-matrix.md
+```
 
-## Verification Checklist
+The matrix contains 12 CIS controls and maps:
 
-- [ ] Matrix includes 10+ CIS controls
-- [ ] Evidence collected for each control
-- [ ] Gaps identified and prioritized
-- [ ] Automated evidence collection script
+- CIS ID
+- AWS control
+- Requirement
+- Implementation
+- Evidence
+- Status
+- Owner
+- Priority
 
-**Good luck! 🔒**
+![Compliance matrix](screenshots/compliance-matrix.png)
+
+---
+
+## 3. Review Failed Findings
+
+A compact local parser was used to display the simulated failed findings in a Security Hub-style format.
+
+![Failed findings](screenshots/get-findings.png)
+
+The five failed controls are:
+
+- CIS 1.5 / IAM.9
+- CIS 3.2 / CloudTrail.4
+- CIS 4.3 / CloudWatch.1
+- CIS 5.3 / EC2.2
+- CIS 5.1 / EC2.21
+
+---
+
+## 4. Review the Gap Analysis
+
+The detailed gap analysis is stored in:
+
+```text
+gap-analysis.md
+```
+
+It includes:
+
+- Affected resource
+- Risk
+- Potential impact
+- Remediation
+- Owner
+- Priority
+- Target timeline
+- Validation method
+
+![Gap analysis](screenshots/gap-analysis.png)
+
+---
+
+## 5. Generate the Compliance CSV
+
+Run:
+
+```bash
+python3 generate-compliance-report.py
+```
+
+Expected summary:
+
+```text
+CIS COMPLIANCE REPORT GENERATED
+
+Input file       : audit-evidence/securityhub-findings.json
+Output file      : compliance-report.csv
+Total controls   : 12
+Passed           : 7
+Failed           : 5
+Compliance score : 58.3%
+Simulation       : YES
+```
+
+![Compliance report generator](screenshots/generate-compliance-report.png)
+
+---
+
+## 6. Review the Generated CSV
+
+Run:
+
+```bash
+column -s, -t compliance-report.csv
+```
+
+The report includes:
+
+- CIS Control
+- AWS Security Hub Control
+- Control
+- Status
+- Resource
+- Severity
+- Owner
+- Priority
+- Evidence
+- Simulation
+
+![Compliance CSV](screenshots/compliance-report-csv.png)
+
+---
+
+# Evidence Mapping
+
+| Control Area          | Evidence                                     |
+| --------------------- | -------------------------------------------- |
+| IAM Credentials       | `audit-evidence/iam-credential-report.csv` |
+| Root MFA              | `audit-evidence/iam-account-summary.json`  |
+| IAM Policies          | `audit-evidence/iam-policy-summary.json`   |
+| CloudTrail            | `audit-evidence/cloudtrail-config.json`    |
+| CloudWatch            | `audit-evidence/cloudwatch-alarms.json`    |
+| Security Groups       | `audit-evidence/security-groups.json`      |
+| Network ACLs          | `audit-evidence/network-acls.json`         |
+| EBS Encryption        | `audit-evidence/ebs-encryption.json`       |
+| S3 Transport Security | `audit-evidence/s3-bucket-policy.json`     |
+| AWS Config            | `audit-evidence/config-compliance.json`    |
+| CIS Findings          | `audit-evidence/securityhub-findings.json` |
+
+---
+
+# Remediation Priority
+
+## Critical
+
+1. Enable root-account MFA.
+2. Remove unrestricted SSH and RDP access.
+
+## High
+
+3. Enable CloudTrail log file validation.
+4. Configure root-user activity monitoring and alerting.
+5. Restrict the default security group.
+
+---
+
+# Validation
+
+Validate JSON:
+
+```bash
+python3 -m json.tool audit-evidence/securityhub-findings.json > /dev/null \
+  && echo "JSON validation: OK"
+```
+
+Count controls:
+
+```bash
+grep -E '^\| [0-9]' compliance-matrix.md | wc -l
+```
+
+Expected:
+
+```text
+12
+```
+
+Count failed rows:
+
+```bash
+grep -c ',FAILED,' compliance-report.csv
+```
+
+Expected:
+
+```text
+5
+```
+
+Count passed rows:
+
+```bash
+grep -c ',PASSED,' compliance-report.csv
+```
+
+Expected:
+
+```text
+7
+```
+
+---
+
+# Submission Checklist
+
+- [X] `compliance-matrix.md` with 10+ CIS controls
+- [X] 12 controls assessed
+- [X] `gap-analysis.md` with risk priorities
+- [X] Audit evidence folder
+- [X] Automated evidence collection script
+- [X] Automated compliance report generator
+- [X] `compliance-report.csv`
+- [X] `SOLUTION.md`
+- [X] Screenshot evidence
+- [X] Simulation limitation clearly documented
+
+---
+
+## Detailed Walkthrough
+
+See [`SOLUTION.md`](./SOLUTION.md) for the full implementation, evidence interpretation, remediation plan, and verification steps.

@@ -1,0 +1,33 @@
+{
+  "Simulation": true,
+  "NetworkAcls": [
+    {
+      "NetworkAclId": "acl-0123456789abcdef0",
+      "VpcId": "vpc-0123456789abcdef0",
+      "Entries": [
+        {
+          "RuleNumber": 100,
+          "Protocol": "6",
+          "RuleAction": "allow",
+          "Egress": false,
+          "CidrBlock": "0.0.0.0/0",
+          "PortRange": {
+            "From": 22,
+            "To": 22
+          }
+        },
+        {
+          "RuleNumber": 110,
+          "Protocol": "6",
+          "RuleAction": "allow",
+          "Egress": false,
+          "CidrBlock": "0.0.0.0/0",
+          "PortRange": {
+            "From": 3389,
+            "To": 3389
+          }
+        }
+      ]
+    }
+  ]
+}
