@@ -1,0 +1,16 @@
+{
+    "trailList": [
+        {
+            "Name": "balint-cis-trail",
+            "S3BucketName": "aws-cloudtrail-logs-193281220051-134ca198",
+            "IncludeGlobalServiceEvents": true,
+            "IsMultiRegionTrail": true,
+            "HomeRegion": "us-east-1",
+            "TrailARN": "arn:aws:cloudtrail:us-east-1:193281220051:trail/balint-cis-trail",
+            "LogFileValidationEnabled": false,
+            "HasCustomEventSelectors": true,
+            "HasInsightSelectors": false,
+            "IsOrganizationTrail": false
+        }
+    ]
+}
