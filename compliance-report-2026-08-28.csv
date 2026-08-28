@@ -1,0 +1,16 @@
+Control,Status,Resource,Severity
+AWS Config should be enabled and use the service-linked role for resource recording,FAILED,AWS::::Account:193281220051,CRITICAL
+Ensure a log metric filter and alarm exist for AWS Config configuration changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for S3 bucket policy changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for disabling or scheduled deletion of customer created CMKs,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for AWS Management Console authentication failures,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for CloudTrail configuration changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for IAM policy changes,FAILED,AWS::::Account:193281220051,LOW
+"A log metric filter and alarm should exist for usage of the ""root"" user",FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for Management Console sign-in without MFA,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for VPC changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for route table changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for changes to network gateways,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for changes to Network Access Control Lists (NACL),FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for security group changes,FAILED,AWS::::Account:193281220051,LOW
+Ensure a log metric filter and alarm exist for unauthorized API calls,FAILED,AWS::::Account:193281220051,LOW
